@@ -1,0 +1,312 @@
+/* ======================================
+   PROJECTS SECTION
+====================================== */
+
+.projects-section {
+    background: #F7F7F4;
+    color: #202B35;
+    padding: 85px 8%;
+    font-family: "DM Sans", sans-serif;
+}
+
+.projects-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* ======================================
+   HEADING
+====================================== */
+
+.projects-heading {
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+.section-label {
+    color: #BD795C;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.projects-heading h1 {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(34px, 5vw, 50px);
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.projects-heading p {
+    color: #68747D;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* ======================================
+   HIDDEN RADIO BUTTONS
+====================================== */
+
+.projects-section input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+
+/* ======================================
+   FILTER BUTTONS
+====================================== */
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.project-filters label {
+    padding: 10px 19px;
+    border: 1px solid #202B35;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #202B35;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.project-filters label:hover {
+    background: #EEEEE9;
+}
+
+
+/* Active Filter */
+
+#filter-all:checked ~ .project-filters label[for="filter-all"],
+#filter-web:checked ~ .project-filters label[for="filter-web"],
+#filter-design:checked ~ .project-filters label[for="filter-design"],
+#filter-app:checked ~ .project-filters label[for="filter-app"] {
+    background: #202B35;
+    color: #FFFFFF;
+}
+
+
+/* Keyboard Focus */
+
+#filter-all:focus-visible ~ .project-filters label[for="filter-all"],
+#filter-web:focus-visible ~ .project-filters label[for="filter-web"],
+#filter-design:focus-visible ~ .project-filters label[for="filter-design"],
+#filter-app:focus-visible ~ .project-filters label[for="filter-app"] {
+    outline: 3px solid #BD795C;
+    outline-offset: 3px;
+}
+
+
+/* ======================================
+   PROJECT GRID
+====================================== */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+/* ======================================
+   PROJECT CARD
+====================================== */
+
+.project-card {
+    background: #FFFFFF;
+    border: 1px solid #E6E5DF;
+    border-radius: 12px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(32, 43, 53, 0.09);
+}
+
+
+/* ======================================
+   PROJECT IMAGES - MEDIUM SIZE
+====================================== */
+
+.project-image {
+    width: 85%;
+    height: 190px;
+    margin: 18px auto 0;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #EEEEE9;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.06);
+}
+
+
+/* ======================================
+   PROJECT INFORMATION
+====================================== */
+
+.project-info {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-category {
+    color: #BD795C;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.project-info h3 {
+    font-family: "Manrope", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.project-info p {
+    color: #68747D;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+
+/* ======================================
+   PROJECT LINKS
+====================================== */
+
+.project-link {
+    color: #202B35;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: auto;
+    transition: 0.3s ease;
+}
+
+.project-link span {
+    color: #BD795C;
+    font-size: 20px;
+}
+
+.project-link:hover {
+    color: #BD795C;
+}
+
+
+/* ======================================
+   FILTER FUNCTIONALITY
+====================================== */
+
+#filter-web:checked ~ .project-grid
+.project-card:not([data-category="web"]) {
+    display: none;
+}
+
+#filter-design:checked ~ .project-grid
+.project-card:not([data-category="design"]) {
+    display: none;
+}
+
+#filter-app:checked ~ .project-grid
+.project-card:not([data-category="app"]) {
+    display: none;
+}
+
+
+/* ======================================
+   TABLET RESPONSIVE
+====================================== */
+
+@media (max-width: 850px) {
+
+    .projects-section {
+        padding: 70px 6%;
+    }
+
+    .project-grid {
+        gap: 18px;
+    }
+
+    .project-image {
+        width: 90%;
+        height: 170px;
+    }
+
+}
+
+
+/* ======================================
+   MOBILE RESPONSIVE
+====================================== */
+
+@media (max-width: 600px) {
+
+    .projects-section {
+        padding: 55px 5%;
+    }
+
+    .projects-heading h1 {
+        font-size: 34px;
+    }
+
+    .projects-heading p {
+        font-size: 14px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-image {
+        width: 88%;
+        height: 190px;
+    }
+
+    .project-filters {
+        gap: 8px;
+    }
+
+    .project-filters label {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .project-info {
+        padding: 18px;
+    }
+
+}
