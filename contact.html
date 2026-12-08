@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact - Qof 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Base (laga soo qaaday base.css) ===== */
+    :root {
+      --ink: #14213d;
+      --paper: #f1f4f6;
+      --white: #ffffff;
+      --teal: #0f8b8d;
+      --sun: #f2b134;
+      --muted: #5b6577;
+      --radius: 10px;
+      --font-head: "Bricolage Grotesque", system-ui, sans-serif;
+      --font-body: "Source Serif 4", Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); font-size: 1.05rem; line-height: 1.7; color: var(--ink); background: var(--paper); }
+    h2 { font-family: var(--font-head); line-height: 1.15; font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1rem; }
+    a { color: var(--teal); }
+    .container { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+    .section { padding: 5rem 0; }
+    .btn { display: inline-block; padding: .8rem 1.5rem; background: var(--ink); color: var(--white); font-family: var(--font-head); font-weight: 700; text-decoration: none; border: 2px solid var(--ink); border-radius: var(--radius); cursor: pointer; font-size: 1rem; }
+    .btn:hover { background: var(--teal); border-color: var(--teal); }
+    :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+    @media (max-width: 700px) { .section { padding: 3.5rem 0; } }
+
+    /* ===== Qof 4: Contact ===== */
+    .contact { background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .contact-list { list-style: none; margin: 1.5rem 0; }
+    .contact-list li { margin-bottom: .5rem; }
+    .socials { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .socials a { padding: .4rem 1rem; border: 2px solid var(--ink); border-radius: 999px; color: var(--ink); text-decoration: none; font-family: var(--font-head); font-weight: 500; }
+    .socials a:hover { background: var(--sun); }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-form label { display: flex; flex-direction: column; gap: .3rem; font-family: var(--font-head); font-weight: 500; }
+    .contact-form input, .contact-form textarea { font: inherit; font-family: var(--font-body); padding: .7rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); }
+    .contact-form input:focus, .contact-form textarea:focus { outline: 3px solid var(--sun); border-color: var(--teal); }
+    .contact-form .btn { align-self: flex-start; }
+    @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <section id="contact" class="contact section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2>Nala xiriir</h2>
+        <p>Ma haysataa mashruuc? Fariin ii dir.</p>
+        <ul class="contact-list">
+          <li>Email: <a href="mailto:magac@example.com">magac@example.com</a></li>
+          <li>Taleefan: <a href="tel:+252000000000">+252 00 000 0000</a></li>
+        </ul>
+        <div class="socials">
+          <a href="#">LinkedIn</a>
+          <a href="#">GitHub</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+      <form class="contact-form" action="#" method="post">
+        <label>Magaca
+          <input type="text" name="name" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label>Fariinta
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <button type="submit" class="btn">Dir fariinta</button>
+      </form>
+    </div>
+  </section>
+
+</body>
+</html>
